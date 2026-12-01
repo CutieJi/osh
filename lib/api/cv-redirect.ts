@@ -1,5 +1,6 @@
 import type { Route } from "next";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 
 import { getAboutData } from "@/lib/data/about";
 
@@ -14,6 +15,9 @@ import { getAboutData } from "@/lib/data/about";
  * in someone's inbox should land somewhere useful.
  */
 export async function cvRedirect(key: "main" | "latest" | "copy"): Promise<never> {
+  // The redirect target is editable, so resolve it per request rather than
+  // prerendering a permanent redirect from the cached profile payload.
+  await connection();
   const about = await getAboutData();
   const url = about?.cv?.[key];
   // The destination is an absolute URL stored in the database (Google Drive,
