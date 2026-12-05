@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 import { ProjectCard } from "@/components/site/project-card";
 import type { ProjectSummary } from "@/lib/data/content";
 
-const SLIDE_INTERVAL_MS = 6000;
+const SLIDE_INTERVAL_MS = 3000;
 const CARD_WIDTH_PX = 320;
 const FADE_PX = 48;
 
