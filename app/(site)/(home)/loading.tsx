@@ -13,7 +13,7 @@ import { SkeletonBar, SkeletonBlock, SkeletonPage } from "@/components/skeleton"
  * group's own slot with no loading data at all.
  * `scripts/check-skeleton-scope.mjs` is what keeps it there.
  *
- * Mirrors the hero, the latest-blogs rail and the skills marquee with their
+ * Mirrors the hero, the latest-projects rail and the skills marquee with their
  * dividers, so the page settles into the same rhythm it will keep.
  */
 export default function Loading() {
@@ -34,7 +34,7 @@ export default function Loading() {
 
       <Divider />
 
-      {/* Latest blogs: a heading with its "see all" link, then the card rail. */}
+      {/* Latest projects: a heading with its "see all" link, then the card rail. */}
       <section>
         <div className="flex flex-row items-center justify-between gap-2 mb-3 md:mb-4">
           <SkeletonBar className="h-7 w-44" />

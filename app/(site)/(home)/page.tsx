@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 
 import { JsonLdScript } from "@/components/seo/json-ld";
 import { HomeIntro } from "@/components/site/home-intro";
-import { LatestBlogs } from "@/components/site/latest-blogs";
+import { LatestProjects } from "@/components/site/latest-projects";
 import { SkillsMarquee } from "@/components/site/skills-marquee";
 import { SponsorMe } from "@/components/site/sponsor-me";
 import { getAboutData, getSkills } from "@/lib/data/about";
-import { getBlogs, toBlogSummary } from "@/lib/data/content";
+import { getProjects, sortProjectsNewestFirst, toProjectSummary } from "@/lib/data/content";
 import { homepageSeo } from "@/lib/seo/data";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { homepageSchemas } from "@/lib/seo/schemas-for-page";
@@ -19,20 +19,20 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [about, blogs, skills] = await Promise.all([getAboutData(), getBlogs(), getSkills()]);
+  const [about, projects, skills] = await Promise.all([getAboutData(), getProjects(), getSkills()]);
   if (!about) return null;
 
   // The third donate link is the sponsor URL, which is also what the search
   // palette's "Support" entry points at (falls back to first if only one is configured).
   const sponsorUrl = about.donate[2]?.url ?? about.donate[0]?.url ?? "";
-  const latest = blogs.slice(0, 5).map(toBlogSummary);
+  const latest = sortProjectsNewestFirst(projects).slice(0, 5).map(toProjectSummary);
   const marqueeRows = MARQUEE_SEEDS.map((seed) => shuffle(skills, seed)) as [
     typeof skills,
     typeof skills,
     typeof skills,
   ];
 
-  const hasBlogs = latest.length > 0;
+  const hasProjects = latest.length > 0;
   const hasSkills = skills.length > 0;
   const hasSponsor = Boolean(sponsorUrl);
 
@@ -45,9 +45,9 @@ export default async function HomePage() {
 
           <Divider />
 
-          {hasBlogs && (
+          {hasProjects && (
             <>
-              <LatestBlogs blogs={latest} />
+              <LatestProjects projects={latest} />
               {(hasSkills || hasSponsor) && <Divider />}
             </>
           )}

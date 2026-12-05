@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { sortProjects } from "./content";
+import { sortProjects, sortProjectsNewestFirst } from "./content";
 
 import type { Project } from "./content";
 
@@ -82,5 +82,22 @@ describe("sortProjects", () => {
     const before = input.map((p) => p.title);
     sortProjects(input);
     assert.deepEqual(input.map((p) => p.title), before);
+  });
+});
+
+describe("sortProjectsNewestFirst", () => {
+  it("orders by creation time regardless of featured status and puts missing dates last", () => {
+    const olderFeatured = project({
+      title: "older featured",
+      is_featured: true,
+      created_at: new Date("2024-01-01"),
+    });
+    const newer = project({ title: "newer", created_at: new Date("2026-01-01") });
+    const undated = project({ title: "undated", created_at: null });
+
+    assert.deepEqual(
+      sortProjectsNewestFirst([olderFeatured, undated, newer]).map((p) => p.title),
+      ["newer", "older featured", "undated"],
+    );
   });
 });

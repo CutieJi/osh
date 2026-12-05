@@ -397,6 +397,12 @@ export function sortProjects(projects: Project[]): Project[] {
   ];
 }
 
+/** Newest uploaded projects first, with projects lacking a creation time last. */
+export function sortProjectsNewestFirst(projects: Project[]): Project[] {
+  const created = (p: Project) => p.created_at?.getTime() ?? Number.NEGATIVE_INFINITY;
+  return [...projects].sort((a, b) => created(b) - created(a));
+}
+
 /** Featured posts for the blog page's slider, newest first, at most five. */
 export function featuredBlogs(blogs: BlogPost[]): BlogPost[] {
   return blogs.filter((blog) => blog.is_featured).slice(0, 5);
